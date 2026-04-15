@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Productivity Analyzer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        input {
+            background: #eee;
+        }
+
+        button {
+            background: #00c6ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0072ff;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>⚡ Productivity Analyzer</h2>
+
+    <form method="POST">
+        <input type="text" name="task" placeholder="Enter your task" required>
+        <input type="number" name="time" placeholder="Time spent (minutes)" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><b>Task:</b> {{ result.task }}</p>
+        <p><b>Keywords:</b> {{ result.keywords }}</p>
+        <p><b>Category:</b> {{ result.category }}</p>
+        <p><b>Time:</b> {{ result.time }} mins</p>
+        <p><b>Score:</b> {{ result.score }}/100</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
